@@ -42,6 +42,17 @@ outputs:
             not_exists:
               - bin/cstool
               - Library/bin/cstool.exe
+      - if: win
+        then:
+          files:
+            recipe:
+              - cmake-test/
+          requirements:
+            run:
+              - cmake
+              - ninja
+          script:
+            - cmake -G Ninja -S cmake-test -B cmake-test/build
 
   - package:
       name: cstool
